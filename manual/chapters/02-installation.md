@@ -22,10 +22,12 @@ project works on macOS and Linux:
 brew install dmeoli/ablemon/ablemon
 ```
 
-Also, the recipes for conda-forge (package `ablemon`), vcpkg (port `ablemon`)
-and Conan have been submitted to the respective indices; at the time of
-writing (abLEMON 1.9.0) they are still under review. Until they are accepted,
-the recipes in `packaging/` can be used locally, e.g., as an overlay of vcpkg
+Also, the recipes for conda-forge (package `ablemon`) and vcpkg (port
+`ablemon`) have been submitted to the respective indices; at the time of
+writing (abLEMON 1.10.0) they are still under review, while that of Conan
+will be submitted to Conan Center again once the library has a longer record
+of releases. Until then, the recipes in `packaging/` can be used locally,
+e.g., as an overlay of vcpkg
 (`vcpkg install ablemon --overlay-ports=packaging/vcpkg`). Each package
 installs the headers, the library and the CMake configuration of
 [§2.3](#sec-2-3). None of them enables the LP and MIP backends of

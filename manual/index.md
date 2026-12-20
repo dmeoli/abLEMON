@@ -6,7 +6,7 @@ A User Manual
 *Dipartimento di Informatica, Università di Pisa*  
 `donato.meoli@outlook.com`
 
-*Version 1.9.0 (November 2026)*
+*Version 1.10.0 (December 2026)*
 
 ---
 

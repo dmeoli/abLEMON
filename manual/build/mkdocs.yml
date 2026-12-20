@@ -7,7 +7,7 @@
 
 site_name: abLEMON — A User Manual
 site_description: >-
-  A user manual for abLEMON 1.9.0, the C++ library of graphs and network
+  A user manual for abLEMON 1.10.0, the C++ library of graphs and network
   optimization.
 site_author: Donato Meoli
 docs_dir: ..

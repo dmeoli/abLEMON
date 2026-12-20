@@ -112,8 +112,8 @@ tests, the tools and the demos with GNU make and no configuration step. Each
 change is built and tested by the continuous integration on Linux, macOS and
 Windows, with the compilers above, under the address and undefined behavior
 sanitizers, with the makefiles and from an installation. The packages of
-conda-forge, vcpkg and Conan (in review) and the Homebrew tap `dmeoli/ablemon`
-are built from the recipes of `packaging/` at every release.
+conda-forge and vcpkg (in review), of Conan and the Homebrew tap
+`dmeoli/ablemon` are built from the recipes of `packaging/` at every release.
 
 The fixes contributed to LEMON by Peter Madarasi (`BinomialHeap`, `Vf2`),
 Jörg Winkler (self-contained headers), Bernhard X. Kausler (the iterable

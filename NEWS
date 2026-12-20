@@ -1,3 +1,222 @@
+2026-12-20 Version 1.10.0 (abLEMON) released
+
+        The ranking of the extreme flows by the partition of Lawler on
+        integer data, a user manual and an API reference, the code
+        without branches on the system or the compiler, and the
+        corrections of a review of the whole library against its
+        documentation
+
+        * New features
+
+          ----: KBestExtremeFlows::method( RANKING ) on integer data is
+                the partition of Lawler on the states of the arcs (at
+                the lower bound, at the upper one, strictly within), in
+                the order of their reduced costs at the optimal vertex:
+                the k best vertices are given exactly, with no basis of
+                a degenerate vertex visited, basisLimit() bounds the
+                problems solved and solvedNum() counts them; on other
+                data RANKING is the ranking of Murty as before
+          ----: in the partition of Lawler a child is first bounded by
+                the least reduced cost of a cycle through its arc, found
+                by a Dijkstra's algorithm that stops as soon as the
+                child could not leave the queue next, and is then solved
+                from the flow and the potentials of its parent by
+                successive shortest paths, NetworkSimplex taking over
+                after 32 paths (networkSimplexNum()); the problems
+                solved for each vertex go from 10 to 45 to 1 on the
+                shortest paths of layered digraphs, and from 20 to 120
+                to 2 to 4 on random networks
+          ----: the partition of Lawler also on the data of a type that
+                is not integer whose bounds, supplies and flow given are
+                integer within the tolerance of the flows, with
+                fractional costs, as the subproblems of a multicommodity
+                flow; the data are rounded for the run and put back
+          ----: a user manual in manual/, which describes every public
+                class of lemon/ family by family (the problem, the
+                theory with its proofs, the complexity as implemented,
+                the pseudocode, the exercises), with 48 complete
+                programs that ctest builds and runs as manual_*; Pandoc
+                builds it into a PDF, attached to each release, and
+                MkDocs into a web site published next to the Doxygen
+                pages
+          ----: an API reference built by Sphinx and Breathe from the
+                XML of Doxygen, a page per group of doc/groups.dox and a
+                page per class, published next to the Doxygen site and
+                the manual
+
+        * Implementation improvements
+
+          ----: no branch on the system or the compiler in the code and
+                in the build: TimeStamp reads std::chrono::steady_clock
+                and std::clock(), Random is seeded from
+                std::random_device, graphToEps() writes the date by
+                std::strftime and bits::Lock is a std::mutex, so that
+                lemon/bits/windows.h, lemon/bits/windows.cc, LEMON_WIN32
+                and LEMON_THREADING are gone; the warning flags of each
+                compiler are in CMakePresets.json, and the module lemon
+                is built where a small module builds
+                (cmake/module-check) rather than for a list of compilers
+          ----: LEMON_DATA is written by GenerateExportHeader of CMake
+                in lemon/export.h, installed with config.h, and
+                LEMON_CONSTANT is inline constexpr where the compiler
+                has inline variables; Col and Row of LpBase are
+                defaulted, so that a value-initialized one is set
+          ----: CrossRefMap::set() and the erase() that the notifier
+                calls take O(log n + c) time, c being the number of
+                items of the value, where they took O(c log n);
+                GomoryHu::minCutMap() runs in O(n), where it took O(nh)
+                on a tree of height h; PlanarColoring::colorIndexMap()
+                returns a constant reference to its map rather than a
+                copy
+          ----: HartmannOrlinMmc checks the condition of early
+                termination on the arcs of the current component only;
+                HowardMmc keeps the root of the distances while it is
+                still on a policy cycle of least mean, as the
+                termination proof of policy iteration requires (no
+                instance on which the old rule cycles is known)
+          ----: NetworkSimplex under GEQ with supplies that sum below
+                zero starts from a strongly feasible tree, a node of
+                supply zero hanging on an artificial arc towards the
+                root, so that the termination by the last blocking arc
+                applies; no instance is known on which the pivot rules
+                cycled from the old tree
+          ----: ChristofidesTsp builds the graph of the matching with
+                one edge for each pair of odd nodes, where it added each
+                pair twice; UnionFindEnum::clear() empties its classes,
+                so that the classes inserted after it reuse their
+                records, where the vector grew at each cycle of
+                insertions and clear()
+          ----: HaoOrlin and NagamochiIbaraki state and assert their
+                preconditions (at least two nodes, a nonempty graph);
+                NagamochiIbaraki documents the value 0 and the single
+                node it gives on a graph of one node
+          ----: the documentation of the headers corrected wherever it
+                disagreed with the code, among others the complexities
+                of Preflow, GomoryHu, HopcroftKarp, MinCostAssignment,
+                PlanarEmbedding, GreedyTsp, DynArcLookUp and method(
+                CYCLES ) of KBestExtremeFlows, the threshold of
+                RadixHeap, the barrier of Circulation, the tolerance of
+                NetworkSimplex on the flows, the range constraints of
+                LpBase and the dual ray of LpSolver; Doxygen builds with
+                no warning but those of the missing dot, the template
+                parameters are documented by \tparam, and the Doxygen
+                site is set as the PDF of the manual
+          ----: the headers, the tests and the programs of the manual in
+                the style of code-style, with no change but the layout;
+                the function templates of heap_test in test/heap_test.h,
+                to run on any class of the concept Heap; the dual cost
+                of min_cost_flow_test computed exactly, without the
+                overflow of the potentials of the artificial arcs
+
+        * Bug fixes
+
+          ----: PairingHeap and BinomialHeap erase an item by making it
+                the root and popping it, where decreasing its priority
+                to prio() - 1 removed the minimum in its place under
+                std::greater and on priorities where x - 1 == x
+          ----: RadixHeap::push(), decrease() and set() throw
+                PriorityUnderflowError with the heap unchanged, where
+                they left it corrupted
+          ----: HowardMmc forgets the cycle of a component when it
+                starts the next one, which componentCycleNum() counted
+                twice after a limit on the iterations; HartmannOrlinMmc
+                no longer stops, with an integer LargeCost, at a check
+                made while a node of the component has no potential,
+                where an overflow could make it return a cycle that is
+                not optimal
+          ----: CostScaling, CapacityScaling and CycleCanceling take a
+                cycle of arcs of infinite upper bound as negative only
+                beyond the tolerance on the reduced costs, where a cycle
+                of cost zero up to rounding made them answer UNBOUNDED;
+                CycleCanceling with an exact cost type takes the smaller
+                of 1e-6 and 1/(2n) as its tolerance of admissibility in
+                Cancel-and-Tighten, where it did not end on more than
+                about 10^6 nodes
+          ----: HopcroftKarp augments along shortest paths only, as its
+                bound O(m sqrt(n)) requires
+          ----: GrossoLocatelliPullanMc updates the penalties of
+                PENALTY_BASED, the default rule, as DLS-MC does
+                (penaltyDelay()), where the rule behaved as RANDOM, and
+                its constructor without a seed draws from the global
+                generator
+          ----: Elevator and LinkedElevator take the number of the items
+                from the graph also when the largest label is given;
+                LinkedElevator::lift() unlinks the item from the list of
+                its old level, activeOn(l) returns INVALID on an empty
+                level, and liftToTop(l) lifts and deactivates all the
+                items from level l on; liftActiveOn(l) of both returns
+                the item it lifts
+          ----: radixSort() sorts keys of more than 31 bits, where it
+                did not end, and stableRadixSort() sorts any copyable
+                type, where it was right only for a trivially copyable
+                one
+          ----: Bfs::addSource() on an empty queue starts the levels
+                again, so that every node gets its distance from the
+                source that reached it; Dijkstra::addSource() decreases
+                the distance of a source already in the heap and leaves
+                a processed node alone; Suurballe::findFlow() after
+                fullInit() returns no path to a target that was not
+                reached, where findPaths() did not end
+          ----: GomoryHu::minCutMap( s , s ) puts every node on the side
+                of s, and run() on an empty graph builds an empty tree,
+                where both wrote at INVALID
+          ----: NagamochiIbaraki gives two parallel edges merged at a
+                contraction the larger of their bounds on the edge it
+                keeps, and its named parameters SetHeap and
+                SetStandardHeap compile
+          ----: matching(e) of the three fractional matching classes
+                returns 1 for a loop, as matchingSize() counts it; Vf2
+                and Vf2pp with ISOMORPH find no mapping between graphs
+                with different numbers of nodes
+          ----: biNodeConnectedCutNodes() only writes the map of the
+                user and makes no node a cut node for a loop, and
+                parallelFree() takes a single loop as not parallel to
+                itself on an undirected graph
+          ----: the graph extenders and the arc and edge sets remove a
+                new item from their storage again when an observer
+                refuses its addition, where it stayed with no slot in
+                the maps; the rollback of AlterationNotifier detaches an
+                observer that throws ImmediateDetach and goes on with
+                the others, the original exception reaching the caller,
+                and the erase() of a vector of items and clear() are
+                noexcept
+          ----: FilterNodes, FilterArcs, FilterEdges and ResidualDigraph
+                have a copy constructor and an assignment, where a copy
+                read freed memory once the original was gone; the
+                protected default constructor of FilterEdges compiles;
+                SplitNodes::maxArcId() covers the identifiers of all the
+                bind arcs
+          ----: AllArcLookUp::refresh() compiles, RangeMap::size(),
+                IdMap::operator()(id) and CompactDigraph::arc(i) are
+                constant, MipSkeleton can be instantiated, ConEdgeIt
+                constructed from an edge goes on with the edges between
+                its ends, eraseNode() and clearNodes() of ListArcSet and
+                ListEdgeSet are protected, and the copy assignment of
+                the four paths leaves a path assigned to itself
+                unchanged
+          ----: Expr::set() and DualExpr::set() overwrite a coefficient
+                that is there, LpSkeleton::_clear() starts the indices
+                from 0 again, and LpBase::clear() resets the constant
+                term of the objective
+          ----: the LGF writer pads its octal escapes, writes a byte
+                above 127 as it is and quotes a token that starts with
+                #; the LGF readers take only hexadecimal digits after \x
+                and throw FormatError on a node label repeated, and the
+                DIMACS readers on a node number out of range
+          ----: readNautyGraph() checks the length of the line against
+                its header and reads the form of 36 bits of the number
+                of nodes; graphToEps() no longer scales a degenerate
+                bounding box to infinity, and GraphToEps deletes the
+                stream it owns also without run(); operator>> of
+                dim2::Box gives the box of its two corners, and gauss(),
+                gauss2() and exponential2() of Random no longer give NaN
+          ----: dimacs-solver writes the solution to the output file,
+                where it stayed empty, takes as zero a sum of the
+                supplies within the tolerance and reports a total cost
+                only for an optimal problem; dimacs-to-lgf and lgf-gen
+                end with a message and the status 1 on bad input, where
+                they threw or did not end
+
 2026-11-12 Version 1.9.0 (abLEMON) released
 
         Alternative optimal potentials by the dual simplex, the

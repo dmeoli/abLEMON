@@ -17,9 +17,9 @@ Mercurial repository of LEMON, whose history it keeps, and it keeps its
 headers (`lemon/`) and its namespace (`lemon`); hence, a program written for
 LEMON usually compiles with abLEMON unchanged.
 
-This manual describes the library as it is implemented in abLEMON 1.9.0. Each
-public class of `lemon/` is described in the chapter of its family, with the
-theory that one needs to choose among the algorithms and to read their
+This manual describes the library as it is implemented in abLEMON 1.10.0.
+Each public class of `lemon/` is described in the chapter of its family, with
+the theory that one needs to choose among the algorithms and to read their
 results, and the statements on costs, defaults and behavior have been checked
 against the code. The manual is a companion to the reference documentation
 that Doxygen produces from the headers (<https://dmeoli.github.io/abLEMON/>),
