@@ -1,8 +1,8 @@
 class Ablemon < Formula
   desc "Maintained fork of LEMON, a C++ library of graphs and network optimization"
   homepage "https://github.com/dmeoli/abLEMON"
-  url "https://github.com/dmeoli/abLEMON/archive/refs/tags/1.9.0.tar.gz"
-  sha256 "18ff7a91f4fa6e36ddab584f9012181f1a23e917be77ea9f8512ec4eae0648d6"
+  url "https://github.com/dmeoli/abLEMON/archive/refs/tags/1.10.0.tar.gz"
+  sha256 "3cd8716e69fd3d652a625762176633f43e0edd949c849bcb63002c2c0255cdeb"
   license all_of: ["BSL-1.0", "BSD-3-Clause"]
   head "https://github.com/dmeoli/abLEMON.git", branch: "master"
 

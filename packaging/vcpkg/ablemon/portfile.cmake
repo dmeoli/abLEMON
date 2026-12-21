@@ -5,7 +5,7 @@ vcpkg_from_github(
     OUT_SOURCE_PATH SOURCE_PATH
     REPO dmeoli/abLEMON
     REF ${VERSION}
-    SHA512 eca8a714b700da27079e00a1e0eba49da0eecc8a5463cd417bdbe4a673c2fb243dbdc0406d5398ebfec0915a7fbadc3d75bee46db019e9d1db9e742c3f71a71f
+    SHA512 6cfdcdd3e5df3796dde1fa6a5feadde8a9899605604a2652c474f845e30c4197e38d2d9a3d4486edb23c547064300edaf55822309aafd9399c4a8445b9ae088b
     HEAD_REF master
 )
 
