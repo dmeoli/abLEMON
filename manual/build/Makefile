@@ -4,13 +4,14 @@
 #   make pdf       # PDF via Pandoc + pdflatex     -> ../abLEMON-manual.pdf
 #   make html      # static MkDocs site                 -> ../../manual-site/
 #   make serve     # live MkDocs preview at 127.0.0.1:8000
-#   make figures   # the .pdf and .svg of each changed TikZ figure
+#   make figures   # the .pdf, .svg and -dark.svg of each changed TikZ figure
 #   make check     # citations, anchors and headers covered (see check.py)
 #   make clean     # remove what the build writes
 #
 # Prerequisites: pandoc, a LaTeX distribution (pdflatex), python3 with
-# mkdocs, mkdocs-material and pymdown-extensions, poppler-utils (pdftocairo);
-# the figures also need the lamalunga package (variable LAMALUNGA).
+# mkdocs, mkdocs-material, mkdocs-glightbox and pymdown-extensions,
+# poppler-utils (pdftocairo); the figures also need the lamalunga package
+# (variable LAMALUNGA).
 
 MANUAL    := ..
 FIGDIR    := $(MANUAL)/figures
@@ -32,7 +33,7 @@ html:
 serve:
 	mkdocs serve -f mkdocs.yml
 
-figures: $(FIGTEX:.tex=.pdf) $(FIGTEX:.tex=.svg)
+figures: $(FIGTEX:.tex=.pdf) $(FIGTEX:.tex=.svg) $(FIGTEX:.tex=-dark.svg)
 
 .PRECIOUS: $(FIGDIR)/%.pdf
 
@@ -45,6 +46,10 @@ $(FIGDIR)/%.pdf: $(FIGDIR)/%.tex $(FIGDIR)/tikz-ablemon.tex
 
 $(FIGDIR)/%.svg: $(FIGDIR)/%.pdf
 	pdftocairo -svg $< $@
+
+# the variant of the dark theme of the site, derived from the .svg
+$(FIGDIR)/%-dark.svg: $(FIGDIR)/%.svg svg-dark.py
+	python3 svg-dark.py $< $@
 
 check:
 	python3 check.py $(MANUAL)/..

@@ -54,9 +54,19 @@ theme:
   # the fonts of the PDF, served with the site [see extra.css]
   font: false
 
-# blank lines around the displays and the links to the sources [see hooks.py]
+# blank lines around the displays, the links to the sources and the two
+# variants of each figure [see hooks.py]
 hooks:
   - hooks.py
+
+# a click on a figure opens it enlarged, in the variant of the theme
+plugins:
+  - search
+  - glightbox:
+      auto_themed: true
+      zoomable: true
+      draggable: false
+      skip_classes: [no-zoom]
 
 markdown_extensions:
   - admonition

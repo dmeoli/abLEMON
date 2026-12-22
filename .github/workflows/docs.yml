@@ -52,7 +52,8 @@ jobs:
 
       - name: Build the site of the manual
         run: |
-          pip install mkdocs mkdocs-material pymdown-extensions
+          pip install mkdocs mkdocs-material mkdocs-glightbox \
+            pymdown-extensions
           out="$PWD/build/doc/html/manual"
           # from manual/build, as the Makefile: the snippets are found
           # relative to the directory where MkDocs runs

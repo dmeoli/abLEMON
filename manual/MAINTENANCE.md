@@ -163,7 +163,7 @@ From `manual/build/`:
 make pdf       # -> ../abLEMON-manual.pdf    (Pandoc + pdflatex)
 make html      # -> ../../manual-site/       (MkDocs Material)
 make serve     # live preview at 127.0.0.1:8000
-make figures   # the .pdf and .svg of each changed figure
+make figures   # the .pdf, .svg and -dark.svg of each changed figure
 make check     # links, anchors, snippets, bibliography and coverage
 ```
 
@@ -204,16 +204,17 @@ or display that scrolls, and `overlaps.py` reports 0 defects on every page.
    tints of the primary (`vertex`, `arc`, `region`, `cell`); the data of an
    arc go on a `label`. No outlines, gradients or shadows, and no colour
    outside the palette. The Makefile finds lamalunga in `~/GDrive/lamalunga`
-   (variable `LAMALUNGA`). Draw it in black (or dark colors) on a
-   transparent page, as for paper, and leave the page of the `.svg`
-   transparent: on the dark theme of the site `build/extra.css` puts every
-   image of `figures/` on a white rounded card, so the same `.svg` reads on
-   both themes and the `.pdf` is untouched. Do not recolor a figure for the
-   dark theme, nor add `currentColor`.
-2. `make figures` writes the `.pdf` and the `.svg`.
+   (variable `LAMALUNGA`). Figures are drawn dark on a transparent page;
+   the build derives the dark-theme variant with `build/svg-dark.py` (never
+   recolour by hand, no currentColor), and the site shows the variant of
+   the theme; a click opens the figure enlarged (glightbox).
+2. `make figures` writes the `.pdf`, the `.svg` and the `-dark.svg`; the
+   hook of `build/hooks.py` sets each figure on the site as the two images
+   `<name>.svg#only-light` and `<name>-dark.svg#only-dark`, so the Markdown
+   keeps one reference.
 3. Reference it as `![Figure N.M. caption](../figures/<NN>-<name>.svg){#fig-N-M}`,
    in a paragraph of its own.
-4. Commit the `.tex`, the `.pdf` and the `.svg`.
+4. Commit the `.tex`, the `.pdf`, the `.svg` and the `-dark.svg`.
 
 ---
 

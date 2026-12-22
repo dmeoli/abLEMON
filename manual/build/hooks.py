@@ -8,7 +8,11 @@
 # takes a display inside a paragraph, and the Markdown of MkDocs would read  #
 # \{, * and _ in it), and (ii) the name of a file or folder of the           #
 # repository written as code, e.g., `lemon/dijkstra.h`, becomes a link to it #
-# on GitHub, as build/source-links.lua does in the PDF.                      #
+# on GitHub, as build/source-links.lua does in the PDF, and (iii) each      #
+# figure of figures/ is set as two images, the .svg marked #only-light and  #
+# the -dark.svg (written by svg-dark.py) marked #only-dark, which Material  #
+# shows on the light and on the dark theme; its anchor goes on an empty     #
+# span before them, which neither theme hides.                              #
 # --------------------------------------------------------------------------- #
 
 import os
@@ -18,6 +22,8 @@ REPO = 'https://github.com/dmeoli/abLEMON'
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))))
 SPAN = re.compile(r'(?<![\[`])`([A-Za-z0-9_.][A-Za-z0-9_./-]*)`(?![`\]])')
+FIG = re.compile(r'!\[((?:[^\[\]]|\[[^\[\]]*\])*)\]'
+                 r'\(([^()\s]*figures/[^()\s]+)\.svg\)(\{[^}]*\})?')
 
 
 def source_url(path):
@@ -37,6 +43,19 @@ def link_sources(line):
         url = source_url(m.group(1))
         return f'[`{m.group(1)}`]({url})' if url else m.group(0)
     return SPAN.sub(repl, line)
+
+
+def double_figures(line):
+    def repl(m):
+        alt, src, attrs = m.group(1), m.group(2), m.group(3) or ''
+        words = attrs.strip('{}').split()
+        ids = [w[1:] for w in words if w.startswith('#')]
+        rest = ' '.join(w for w in words if not w.startswith('#'))
+        rest = f'{{{rest}}}' if rest else ''
+        span = f'<span id="{ids[0]}"></span>' if ids else ''
+        return (f'{span}![{alt}]({src}.svg#only-light){rest}'
+                f'![{alt}]({src}-dark.svg#only-dark){rest}')
+    return FIG.sub(repl, line)
 
 
 def on_page_markdown(markdown, **kwargs):
@@ -71,5 +90,5 @@ def on_page_markdown(markdown, **kwargs):
                 out.append(ind)
             disp = not disp
             continue
-        out.append(line if disp else link_sources(line))
+        out.append(line if disp else double_figures(link_sources(line)))
     return '\n'.join(out)
