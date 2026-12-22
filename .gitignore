@@ -13,6 +13,9 @@
 
 # the site of the user manual, which MkDocs writes next to manual/
 /manual-site/
+
+# the figures of the dark theme of the site [see manual/build/Makefile]
+manual/figures/*-dark.svg
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake

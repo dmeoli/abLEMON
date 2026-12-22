@@ -54,6 +54,9 @@ jobs:
         run: |
           pip install mkdocs mkdocs-material mkdocs-glightbox \
             pymdown-extensions
+          for f in manual/figures/*.svg; do
+            python3 manual/build/svg-dark.py "$f" "${f%.svg}-dark.svg"
+          done
           out="$PWD/build/doc/html/manual"
           # from manual/build, as the Makefile: the snippets are found
           # relative to the directory where MkDocs runs

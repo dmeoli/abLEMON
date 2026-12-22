@@ -4,7 +4,8 @@
 #   make pdf       # PDF via Pandoc + pdflatex     -> ../abLEMON-manual.pdf
 #   make html      # static MkDocs site                 -> ../../manual-site/
 #   make serve     # live MkDocs preview at 127.0.0.1:8000
-#   make figures   # the .pdf, .svg and -dark.svg of each changed TikZ figure
+#   make figures   # the .pdf and .svg of each changed TikZ figure
+#   make dark      # the variant of each .svg for the dark theme of the site
 #   make check     # citations, anchors and headers covered (see check.py)
 #   make clean     # remove what the build writes
 #
@@ -20,20 +21,20 @@ LAMALUNGA ?= $(HOME)/GDrive/lamalunga
 FIGTEX    := $(filter-out $(FIGDIR)/tikz-ablemon.tex,\
                $(wildcard $(FIGDIR)/*.tex))
 
-.PHONY: pdf html serve figures check clean
+.PHONY: pdf html serve figures dark check clean
 
 pdf:
 	pandoc --defaults=pandoc.yaml -o $(PDF_OUT)
 	@echo "PDF written to $(PDF_OUT)"
 
-html:
+html: dark
 	mkdocs build -f mkdocs.yml
 	@echo "Static site written to ../../manual-site/"
 
-serve:
+serve: dark
 	mkdocs serve -f mkdocs.yml
 
-figures: $(FIGTEX:.tex=.pdf) $(FIGTEX:.tex=.svg) $(FIGTEX:.tex=-dark.svg)
+figures: $(FIGTEX:.tex=.pdf) $(FIGTEX:.tex=.svg)
 
 .PRECIOUS: $(FIGDIR)/%.pdf
 
@@ -47,7 +48,11 @@ $(FIGDIR)/%.pdf: $(FIGDIR)/%.tex $(FIGDIR)/tikz-ablemon.tex
 $(FIGDIR)/%.svg: $(FIGDIR)/%.pdf
 	pdftocairo -svg $< $@
 
-# the variant of the dark theme of the site, derived from the .svg
+# the variant of each figure for the dark theme of the site, written from
+# its .svg [see svg-dark.py and hooks.py], never edited nor committed
+FIGSVG := $(filter-out %-dark.svg,$(wildcard $(FIGDIR)/*.svg))
+dark: $(FIGSVG:.svg=-dark.svg)
+
 $(FIGDIR)/%-dark.svg: $(FIGDIR)/%.svg svg-dark.py
 	python3 svg-dark.py $< $@
 
@@ -56,4 +61,5 @@ check:
 
 clean:
 	rm -rf ../../manual-site
+	rm -f $(FIGDIR)/*-dark.svg
 	rm -f $(PDF_OUT)

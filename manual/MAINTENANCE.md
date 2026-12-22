@@ -163,7 +163,8 @@ From `manual/build/`:
 make pdf       # -> ../abLEMON-manual.pdf    (Pandoc + pdflatex)
 make html      # -> ../../manual-site/       (MkDocs Material)
 make serve     # live preview at 127.0.0.1:8000
-make figures   # the .pdf, .svg and -dark.svg of each changed figure
+make figures   # the .pdf and .svg of each changed figure
+make dark      # the -dark.svg of each figure (run by html and serve)
 make check     # links, anchors, snippets, bibliography and coverage
 ```
 
@@ -208,13 +209,15 @@ or display that scrolls, and `overlaps.py` reports 0 defects on every page.
    the build derives the dark-theme variant with `build/svg-dark.py` (never
    recolour by hand, no currentColor), and the site shows the variant of
    the theme; a click opens the figure enlarged (glightbox).
-2. `make figures` writes the `.pdf`, the `.svg` and the `-dark.svg`; the
-   hook of `build/hooks.py` sets each figure on the site as the two images
+2. `make figures` writes the `.pdf` and the `.svg`; `make dark` (which
+   `make html` and `make serve` run, as the docs workflow does before
+   MkDocs) writes the `-dark.svg`, which is not committed, and
+   `build/hooks.py` sets each figure on the site as the two images
    `<name>.svg#only-light` and `<name>-dark.svg#only-dark`, so the Markdown
    keeps one reference.
 3. Reference it as `![Figure N.M. caption](../figures/<NN>-<name>.svg){#fig-N-M}`,
    in a paragraph of its own.
-4. Commit the `.tex`, the `.pdf`, the `.svg` and the `-dark.svg`.
+4. Commit the `.tex`, the `.pdf` and the `.svg`.
 
 ---
 
