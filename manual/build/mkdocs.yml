@@ -59,12 +59,13 @@ theme:
 hooks:
   - hooks.py
 
-# a click on a figure opens it enlarged, in the variant of the theme
+# a click on a figure opens it enlarged, in the variant of the theme, with
+# the zoom menu of figure-zoom.js
 plugins:
   - search
   - glightbox:
       auto_themed: true
-      zoomable: true
+      zoomable: false
       draggable: false
       skip_classes: [no-zoom]
 
@@ -90,6 +91,7 @@ extra_javascript:
   - build/katex-init.js
   - build/code-break.js
   - build/text-size.js
+  - build/figure-zoom.js
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css

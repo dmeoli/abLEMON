@@ -208,7 +208,8 @@ or display that scrolls, and `overlaps.py` reports 0 defects on every page.
    (variable `LAMALUNGA`). Figures are drawn dark on a transparent page;
    the build derives the dark-theme variant with `build/svg-dark.py` (never
    recolour by hand, no currentColor), and the site shows the variant of
-   the theme; a click opens the figure enlarged (glightbox).
+   the theme; a click opens the figure enlarged (glightbox), with a zoom
+   menu (`build/figure-zoom.js`).
 2. `make figures` writes the `.pdf` and the `.svg`; `make dark` (which
    `make html` and `make serve` run, as the docs workflow does before
    MkDocs) writes the `-dark.svg`, which is not committed, and
