@@ -155,7 +155,7 @@ For instance, the graph of [Figure 18.1](#fig-18-1) has four blocks (the
 triangles A and B, which share the cut node 2, the bridge C and the triangle
 D), three cut nodes and two bi-edge-connected components.
 
-![Figure 18.1. A connected graph with four blocks A, B, C and D. The cut nodes 2, 4 and 5 are in the primary colour, the bridge 4-5 in the colour of the added items, and the two bi-edge-connected components, which the bridge separates, are the shaded regions.](../figures/18-components.svg){#fig-18-1}
+![Figure 18.1. A connected graph with four blocks A, B, C and D. The cut nodes 2, 4 and 5 are in the primary colour, the bridge 4-5 in the colour of the added items, and the two bi-edge-connected components, which the bridge separates, are the two filled regions.](../figures/18-components.svg){#fig-18-1}
 
 The header provides, for the nodes and for the edges, the same kinds of
 function as for the connected components. For the blocks they are
