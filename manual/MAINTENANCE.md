@@ -210,6 +210,8 @@ or display that scrolls, and `overlaps.py` reports 0 defects on every page.
    recolour by hand, no currentColor), and the site shows the variant of
    the theme; a click opens the figure enlarged (glightbox), with a zoom
    menu (`build/figure-zoom.js`).
+   A figure and its caption name an element by its hue, its pattern or its
+   legend entry, never by its lightness, which the dark variant reverses.
 2. `make figures` writes the `.pdf` and the `.svg`; `make dark` (which
    `make html` and `make serve` run, as the docs workflow does before
    MkDocs) writes the `-dark.svg`, which is not committed, and
