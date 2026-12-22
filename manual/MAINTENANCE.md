@@ -204,10 +204,12 @@ or display that scrolls, and `overlaps.py` reports 0 defects on every page.
    tints of the primary (`vertex`, `arc`, `region`, `cell`); the data of an
    arc go on a `label`. No outlines, gradients or shadows, and no colour
    outside the palette. The Makefile finds lamalunga in `~/GDrive/lamalunga`
-   (variable `LAMALUNGA`). The figure is drawn for a white page, with a
-   transparent background: in the dark theme of the site `build/extra.css`
-   sets every image of `figures/` on a white card, so that nothing in the
-   figure needs to change for it.
+   (variable `LAMALUNGA`). Draw it in black (or dark colors) on a
+   transparent page, as for paper, and leave the page of the `.svg`
+   transparent: on the dark theme of the site `build/extra.css` puts every
+   image of `figures/` on a white rounded card, so the same `.svg` reads on
+   both themes and the `.pdf` is untouched. Do not recolor a figure for the
+   dark theme, nor add `currentColor`.
 2. `make figures` writes the `.pdf` and the `.svg`.
 3. Reference it as `![Figure N.M. caption](../figures/<NN>-<name>.svg){#fig-N-M}`,
    in a paragraph of its own.
