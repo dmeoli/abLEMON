@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use abLEMON in your work, please cite it as below."
+type: software
+title: "abLEMON: a better LEMON, and an able one"
+abstract: >-
+  A maintained fork of LEMON, the Library for Efficient Modeling and
+  Optimization in Networks: a C++ template library of graphs, maps and heaps
+  and of the algorithms of network optimization built on them, which compiles
+  with the compilers and the standards of today and collects the fixes made
+  since LEMON 1.3.1.
+authors:
+  - family-names: Dezső
+    given-names: Balázs
+  - family-names: Jüttner
+    given-names: Alpár
+  - family-names: Kovács
+    given-names: Péter
+  - family-names: Ladányi
+    given-names: Ákos
+  - family-names: Meoli
+    given-names: Donato
+    affiliation: "Università di Pisa"
+    orcid: "https://orcid.org/0009-0001-2500-2606"
+version: 1.9.0
+date-released: 2026-11-12
+license: BSL-1.0
+repository-code: "https://github.com/dmeoli/abLEMON"
+url: "https://dmeoli.github.io/abLEMON/"
+keywords:
+  - graphs
+  - network optimization
+  - network flows
+  - C++
+references:
+  - type: article
+    title: "LEMON – an Open Source C++ Graph Template Library"
+    authors:
+      - family-names: Dezső
+        given-names: Balázs
+      - family-names: Jüttner
+        given-names: Alpár
+      - family-names: Kovács
+        given-names: Péter
+    journal: "Electronic Notes in Theoretical Computer Science"
+    volume: 264
+    issue: 5
+    start: 23
+    end: 45
+    year: 2011
+    doi: "10.1016/j.entcs.2011.06.003"

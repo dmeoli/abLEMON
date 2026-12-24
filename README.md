@@ -195,6 +195,40 @@ clang-format==22.1.5`); `~/code-style/ide-format` does it on the file that an
 IDE shows, and `~/code-style/hooks/install-hooks .` installs a hook of git
 that stops a commit out of the style.
 
+## Citing
+
+A work that uses abLEMON may cite it by the metadata of
+[`CITATION.cff`](CITATION.cff) (on GitHub, "Cite this repository" gives them as
+BibTeX and APA), i.e.,
+
+```bibtex
+@software{abLEMON,
+  author  = {Dezs{\H{o}}, Bal{\'a}zs and J{\"u}ttner, Alp{\'a}r and
+             Kov{\'a}cs, P{\'e}ter and Lad{\'a}nyi, {\'A}kos and Meoli, Donato},
+  title   = {{abLEMON}: a better {LEMON}, and an able one},
+  url     = {https://github.com/dmeoli/abLEMON},
+  license = {BSL-1.0},
+  version = {1.9.0},
+  year    = {2026}
+}
+```
+
+and, for the design of the library, the paper of LEMON:
+
+```bibtex
+@article{LEMON,
+  author  = {Dezs{\H{o}}, Bal{\'a}zs and J{\"u}ttner, Alp{\'a}r and
+             Kov{\'a}cs, P{\'e}ter},
+  title   = {{LEMON} -- an Open Source {C++} Graph Template Library},
+  journal = {Electronic Notes in Theoretical Computer Science},
+  volume  = {264},
+  number  = {5},
+  pages   = {23--45},
+  year    = {2011},
+  doi     = {10.1016/j.entcs.2011.06.003}
+}
+```
+
 ## License
 
 abLEMON is distributed, as LEMON, under the Boost Software License 1.0
