@@ -1,6 +1,7 @@
 # A tag X.Y.Z makes the release of abLEMON: its GitHub release, whose notes
 # are the block of the version in NEWS (which must be there, written before
-# the tag) and which carries the PDF of the user manual, and the recipes of
+# the tag, as the version in CITATION.cff and in the BibTeX of the README)
+# and which carries the PDF of the user manual, and the recipes of
 # packaging/ at the archive of the tag, committed to master and built by the
 # Packaging workflow.
 
@@ -21,6 +22,14 @@ jobs:
     steps:
       - name: Check out the tag
         uses: actions/checkout@v4
+
+      - name: Check that CITATION.cff and the README cite the version
+        run: |
+          v="${{ github.ref_name }}"
+          grep -qx "version: $v" CITATION.cff ||
+            { echo "CITATION.cff does not give version $v"; exit 1; }
+          grep -q "version = {$v}," README.md ||
+            { echo "the BibTeX of the README lacks version $v"; exit 1; }
 
       - name: Take the notes of the version from NEWS
         run: |

@@ -21,8 +21,8 @@ authors:
     given-names: Donato
     affiliation: "Università di Pisa"
     orcid: "https://orcid.org/0009-0001-2500-2606"
-version: 1.9.0
-date-released: 2026-11-12
+version: 1.10.0
+date-released: 2026-12-20
 license: BSL-1.0
 repository-code: "https://github.com/dmeoli/abLEMON"
 url: "https://dmeoli.github.io/abLEMON/"

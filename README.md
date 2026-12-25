@@ -208,7 +208,7 @@ BibTeX and APA), i.e.,
   title   = {{abLEMON}: a better {LEMON}, and an able one},
   url     = {https://github.com/dmeoli/abLEMON},
   license = {BSL-1.0},
-  version = {1.9.0},
+  version = {1.10.0},
   year    = {2026}
 }
 ```
